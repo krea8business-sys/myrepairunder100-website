@@ -60,8 +60,8 @@ form,form label{display:grid;gap:18px}form label{gap:6px;font-weight:500}fieldse
 #notice{max-width:none;padding:9px 16px;background:var(--btn);color:var(--btx);text-align:center;font-size:15px}.adm #notice{display:none}.cp{display:grid;gap:6px}.cp .err:empty{display:none}.cp .it{border:0;padding:0}
 @media(max-width:760px){.pg{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl p{grid-column:1/-1}.stack thead{display:none}.stack tr{display:block;padding:14px 0;border-top:1px solid var(--line)}.adm .stack th,.adm .stack td{display:flex;gap:12px;border:0;padding:4px 0}.adm .stack th{display:block}.stack td[data-l]::before{content:attr(data-l);width:110px;color:var(--mut)}}
 /* footer */
-footer{border-top:1px solid var(--line);padding-block:48px 110px;font-size:15px}.ft{display:grid;grid-template-columns:minmax(0,1.500fr) repeat(4,minmax(0,1fr));gap:28px}.ft nav{display:grid;align-content:start}.ft nav a{padding:6px 0;color:var(--mut);text-decoration:none}.ft nav a:hover{color:var(--ink)}.ft b{font-weight:500;padding-bottom:6px}
+footer{border-top:1px solid var(--line);padding-block:48px;font-size:15px}.ft{display:grid;grid-template-columns:minmax(0,1.500fr) repeat(4,minmax(0,1fr));gap:28px}.ft nav{display:grid;align-content:start}.ft nav a{padding:6px 0;color:var(--mut);text-decoration:none}.ft nav a:hover{color:var(--ink)}.ft b{font-weight:500;padding-bottom:6px}
 @media(max-width:860px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.ft>div{grid-column:1/-1}}
-#bar{position:fixed;inset:auto 0 0;z-index:15;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -8px 24px #0001;padding:12px 0}#bar .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#bar{position:sticky;top:var(--hh,0px);z-index:15;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 20px #0001;padding:8px 0}html{overflow-anchor:none}#bar .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ex{font-weight:400;color:var(--mut)}

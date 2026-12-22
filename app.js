@@ -81,7 +81,9 @@ const newRef=()=>'MR'+Date.now().toString(36).slice(-6).toUpperCase();
 
 function listView(){return `<div style="max-width:760px"><h1>My bookings</h1><p class="mut" style="margin-top:12px">Bookings made from this browser. We call you to confirm the visit time.</p>${S.books.map((b,i)=>`<article class="bk"><h2 style="font-size:21px">${esc(when(b))}</h2><pre>${esc(b.ref+'\n'+summary(b))}</pre><div class="row">${b.sent?'':`<a class="btn" target="_blank" rel="noopener" href="${esc(wa(msg(b)))}">Send again</a>`}<a class="btn line" target="_blank" rel="noopener" href="${esc(wa(`Hi, I want to change or cancel booking ${b.ref} (${b.day}).`))}">Change or cancel</a><button class="btn line" type="button" data-del="${i}">Remove from list</button></div></article>`).join('')||'<div class="bk"><p>No bookings yet. Your requests show here after you confirm them.</p><div><a class="btn" href="services.html">See all services</a></div></div>'}</div>`}
 
-function draw(){
+const top_=()=>{const h=document.querySelector('header');document.documentElement.style.setProperty('--hh',getComputedStyle(h).position==='sticky'?h.offsetHeight+'px':'0px')};
+addEventListener('resize',top_);document.fonts?.ready.then(top_);
+function draw(){top_();
  paint();
  if($('book')){$('book').innerHTML=bookView();renderLoc()}if($('bookings'))$('bookings').innerHTML=listView();
  all('[data-price]').forEach(e=>e.textContent='₹'+JOBS[e.dataset.price].price);
@@ -95,7 +97,10 @@ function page(){const p=document.querySelector('main').dataset.page;all('.nav a'
  if(p==='admin'){if(window.adminInit)window.adminInit();else if(!document.querySelector('script[src="admin.js"]')){const x=document.createElement('script');x.src='admin.js';document.body.append(x)}}else{autoLocate();config()}}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
- if(t.dataset.k){const k=t.dataset.k,n=Math.min(9,(S.cart[k]||0)+ +t.dataset.n);if(n>0)S.cart[k]=n;else delete S.cart[k];S.review=null;save();keep();if(S.coupon)coupon(S.coupon.code)}
+ if(t.dataset.k){const k=t.dataset.k,y=t.getBoundingClientRect().top,n=Math.min(9,(S.cart[k]||0)+ +t.dataset.n);if(n>0)S.cart[k]=n;else delete S.cart[k];S.review=null;save();keep();
+  // the cart bar opens above the list: keep the tapped button where it was
+  const o=all('[data-k]').find(e=>e.dataset.k===k&&e.offsetParent);if(o&&!$('book'))scrollBy({top:o.getBoundingClientRect().top-y,behavior:'instant'});
+  if(S.coupon)coupon(S.coupon.code)}
  else if(t.id==='cpadd'){const v=$('ccode').value.trim();if(v){t.disabled=true;coupon(v)}}
  else if(t.id==='cprem'){S.coupon=null;cpErr=cpCode='';save();draw()}
  else if(t.id==='confirm')confirmBooking();
