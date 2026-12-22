@@ -1,0 +1,31 @@
+MyRepairUnder100: Google Sheet aur admin panel setup (sirf ek baar)
+
+A. GOOGLE SHEET
+1. sheets.new kholein, naam rakhein "MyRepairUnder100 Bookings".
+2. Extensions > Apps Script kholein. Jo code dikhe use hata dein.
+3. Code.gs ka poora code paste karein aur Save karein.
+4. Sheet ko refresh karein. Upar "MyRepairUnder100" menu dikhega.
+5. Menu > "1. Set up this sheet". Google permission maangega. "Google hasn't verified this app" aaye to
+   pehle dekh lein ki developer mein aapka apna email hai, phir Advanced > Go to ... > Allow. Zaroorat ho to step 5 dobara chalayein.
+6. Menu > "2. Set admin password". Kam se kam 10 characters. Ye password kisi file mein ya chat mein na likhein.
+
+B. WEB APP LINK
+1. Apps Script mein Deploy > New deployment > gear icon > Web app.
+2. Execute as: Me.   Who has access: Anyone.
+3. Deploy dabayein aur Web app URL copy karein (/exec par khatam hota hai).
+4. data.js kholein aur URL yahan paste karein:   SHEET_URL:"https://script.google.com/macros/s/.../exec"
+
+C. WEBSITE
+1. Is folder ki saari files hosting par upload karein (google-sheet folder ki zaroorat nahi).
+2. Site https:// par honi chahiye, warna browser location nahi dega.
+3. Ek test booking karein. Sheet mein nayi row aani chahiye aur email aana chahiye.
+4. Admin panel: aapkidomain/admin.html
+
+Dhyan rakhein
+- Sheet ko "Anyone with the link" par share NA karein. Usmein customers ke address aur number hain.
+- Sheet mein 5 tabs banenge: Bookings, Prices, Coupons, Technicians, Settings. Inke naam aur columns ka order na badlein.
+- Prices, coupons, phone numbers aur settings admin panel se badlein. data.js ko dobara edit karne ki zaroorat nahi.
+- Pehle wala Code.gs laga chuke hain? Uski jagah naya poora code paste karein, phir
+  Deploy > Manage deployments > Edit > New version > Deploy, aur menu se "1. Set up this sheet" chalayein.
+- Aage kabhi Code.gs badlein to Deploy > Manage deployments > Edit > New version karein. URL wahi rahega.
+- Password bhool gaye? Sheet ke menu se naya set kar dein.
